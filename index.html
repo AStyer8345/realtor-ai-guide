@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Started with AI — For Real Estate Agents</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface2: #f4f2ee;
+    --border: #e5e0d8;
+    --accent: #1a3a2a;
+    --accent2: #2d6a4f;
+    --gold: #c9882a;
+    --gold-light: #f5e6cc;
+    --red: #b83232;
+    --text: #1c1c1c;
+    --muted: #6b6459;
+    --light: #9a9189;
+    --code-bg: #f0ede8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--accent);
+    color: #fff;
+    padding: 72px 40px 68px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 44px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px; line-height: 1.1;
+    color: #fff; margin-bottom: 20px;
+    max-width: 680px;
+    overflow-wrap: break-word;
+  }
+  .hero h1 em { font-style: italic; color: #c9a96e; }
+  .hero-sub {
+    font-size: 17px; font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    max-width: 560px; line-height: 1.65;
+    margin-bottom: 40px;
+  }
+  .hero-from {
+    display: flex; align-items: center; gap: 14px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .hero-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    overflow: hidden; flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+  }
+  .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-from-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.45; }
+  .hero-from-text { min-width: 0; overflow-wrap: anywhere; }
+  .hero-from-text strong { color: #fff; display: block; font-size: 15px; margin-bottom: 2px; }
+
+  /* ── Nav ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,249,247,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; overflow-x: auto;
+  }
+  .nav a {
+    color: var(--light); text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    padding: 15px 13px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap; transition: all 0.2s;
+  }
+  .nav a:hover { color: var(--accent); }
+  .nav a.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  /* ── Layout ── */
+  .container { max-width: 820px; margin: 0 auto; padding: 0 40px 100px; }
+
+  /* ── Section shell ── */
+  .section { padding-top: 72px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .section-label::before {
+    content: ''; width: 20px; height: 2px;
+    background: var(--gold); border-radius: 2px;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; color: var(--accent);
+    margin-bottom: 10px; line-height: 1.15;
+  }
+  .section-intro {
+    color: var(--muted); font-size: 16px;
+    max-width: 620px; margin-bottom: 36px;
+    font-weight: 300; line-height: 1.65;
+  }
+
+  /* ── Stacked steps ── */
+  .steps { display: flex; flex-direction: column; gap: 2px; }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px 32px; border-radius: 0;
+  }
+  .step:first-child { border-radius: 10px 10px 0 0; }
+  .step:last-child  { border-radius: 0 0 10px 10px; }
+  .step:only-child  { border-radius: 10px; }
+  .step-num {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .step h3 { font-size: 18px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+  .step p  { color: var(--muted); font-size: 14px; margin-bottom: 12px; line-height: 1.65; }
+  .step p:last-child { margin-bottom: 0; }
+  .step p strong { color: var(--text); }
+
+  /* ── Code ── */
+  pre, code { font-family: 'JetBrains Mono', monospace; }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px 22px;
+    overflow-x: auto; font-size: 13px; line-height: 1.65;
+    color: var(--accent); margin: 14px 0;
+  }
+  code {
+    background: var(--code-bg); color: var(--accent2);
+    padding: 2px 7px; border-radius: 4px; font-size: 13px;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+
+  /* ── Callouts ── */
+  .callout {
+    border-radius: 10px; padding: 18px 22px;
+    margin: 16px 0; font-size: 14px;
+    display: flex; gap: 14px; line-height: 1.6;
+  }
+  .callout.gold  { background: var(--gold-light); border: 1px solid #e6c98a; color: #7a5010; }
+  .callout.green { background: #eaf5ef; border: 1px solid #a3d4b8; color: #1a4a2e; }
+  .callout.gray  { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); }
+  .callout.red   { background: #fdf0f0; border: 1px solid #e8b4b4; color: #7a1f1f; }
+  .callout-icon  { font-size: 20px; flex-shrink: 0; }
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  /* ── Tables ── */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th {
+    text-align: left; padding: 10px 14px;
+    background: var(--surface2); color: var(--muted);
+    font-weight: 600; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    color: var(--text); vertical-align: top; line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* ── MD cards ── */
+  .md-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+  .md-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+  }
+  .md-card .filename {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    color: var(--accent2); margin-bottom: 6px;
+  }
+  .md-card .rule {
+    font-size: 11px; color: var(--gold);
+    font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .md-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ── Voice section ── */
+  .voice-intro {
+    background: var(--accent); color: #fff;
+    border-radius: 12px; padding: 32px 36px; margin-bottom: 28px;
+  }
+  .voice-intro h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; margin-bottom: 10px; color: #fff;
+  }
+  .voice-intro p {
+    font-size: 14px; color: rgba(255,255,255,0.75);
+    font-weight: 300; line-height: 1.65; margin-bottom: 10px;
+  }
+  .voice-intro p:last-child { margin-bottom: 0; }
+
+  .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .voice-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .voice-card .label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .voice-card.bad  .label { color: var(--red); }
+  .voice-card.good .label { color: var(--accent2); }
+  .voice-card p { font-size: 14px; color: var(--muted); line-height: 1.6; font-style: italic; }
+
+  .prompt-block {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px; margin: 16px 0;
+    font-size: 14px; color: var(--text); line-height: 1.7;
+  }
+  .prompt-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 12px;
+  }
+
+  .tool-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin: 20px 0;
+  }
+  .tool-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+  }
+  .tool-card h4 {
+    font-size: 15px; font-weight: 600; color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .tool-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  .prompt-library { display: flex; flex-direction: column; gap: 10px; }
+  details.prompt-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  details.prompt-item summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: center;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  details.prompt-item summary::-webkit-details-marker { display: none; }
+  details.prompt-item summary::after {
+    content: '+';
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    line-height: 1;
+  }
+  details.prompt-item[open] summary::after { content: '–'; }
+  .prompt-body {
+    border-top: 1px solid var(--border);
+    padding: 0 22px 20px;
+  }
+  .prompt-hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 14px 0 0;
+    line-height: 1.55;
+  }
+
+  /* ── SEO/AEO section ── */
+  .level-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0; }
+  .level-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 24px 28px;
+    display: grid; grid-template-columns: 80px 1fr; gap: 20px; align-items: start;
+  }
+  .level-badge {
+    background: var(--surface2); border-radius: 8px;
+    padding: 10px; text-align: center;
+  }
+  .level-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; color: var(--accent); display: block;
+  }
+  .level-badge .word {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .level-content h4 { font-size: 16px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+  .level-content p  { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+  .level-content p:last-child { margin-bottom: 0; }
+
+  /* ── Shift box ── */
+  .shift-box {
+    background: linear-gradient(135deg, var(--accent) 0%, #0f2318 100%);
+    border-radius: 12px; padding: 32px 36px; color: #fff; margin: 24px 0;
+  }
+  .shift-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; margin-bottom: 12px; color: #fff;
+  }
+  .shift-box p { font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.65; margin-bottom: 10px; }
+  .shift-box p:last-child { margin-bottom: 0; }
+  .shift-box strong { color: rgba(255,255,255,0.95); }
+
+  /* ── Adam CTA ── */
+  .adam-cta {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    border-radius: 14px; padding: 40px; color: #fff;
+    margin-top: 60px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 32px; align-items: center;
+  }
+  .adam-cta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; margin-bottom: 10px;
+  }
+  .adam-cta p { font-size: 14px; color: rgba(255,255,255,0.75); font-weight: 300; line-height: 1.65; margin-bottom: 8px; }
+  .adam-contact {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 20px 24px;
+    min-width: 210px; text-align: center;
+  }
+  .adam-contact .name { font-weight: 600; font-size: 16px; margin-bottom: 2px; }
+  .adam-contact .title { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 16px; line-height: 1.45; }
+  .adam-contact a {
+    display: block; color: rgba(255,255,255,0.85);
+    font-size: 13px; text-decoration: none; margin-bottom: 5px;
+  }
+  .adam-contact a:last-child { margin-bottom: 0; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 52px 0; }
+
+  @media (max-width: 640px) {
+    html, body { width: 100%; max-width: 100%; }
+    .hero { padding: 48px 20px 54px; }
+    .hero h1 { font-size: 31px; max-width: 350px; }
+    .hero-sub { font-size: 16px; max-width: 350px; }
+    .hero-from { align-items: flex-start; max-width: 350px; }
+    .container { padding: 0 20px 60px; }
+    .nav { padding: 0 16px; }
+    .hero, .container, .section, .step, .callout, .voice-intro, .shift-box, .adam-cta { max-width: 100%; }
+    table { display: block; overflow-x: auto; max-width: 100%; }
+    .step { padding: 22px 20px; }
+    .md-grid  { grid-template-columns: 1fr; }
+    .tool-grid { grid-template-columns: 1fr; }
+    .voice-grid { grid-template-columns: 1fr; }
+    .adam-cta { grid-template-columns: 1fr; }
+    .level-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Hero ── -->
+<div class="hero">
+  <div class="hero-eyebrow">Real Estate Agent Edition</div>
+  <h1>Stop Asking ChatGPT<br><em>Questions.</em><br>Start Running a Business.</h1>
+  <p class="hero-sub">How to set up Claude or ChatGPT so they already know your voice, your market, and your relationships — then use Claude Code or Codex when it's time to build real systems.</p>
+  <div class="hero-from">
+    <div class="hero-avatar">
+      <img src="https://styermortgage.com/assets/headshot.jpg" alt="Adam Styer" onerror="this.style.display='none'">
+    </div>
+    <div class="hero-from-text">
+      <strong>Put together by Adam Styer</strong>
+      Senior Loan Officer · Adam Styer | Mortgage Solutions LP · Austin, TX<br>
+      I built this system for my own mortgage business. Sharing it because it works.
+    </div>
+  </div>
+</div>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <a href="#problem" class="active">The Problem</a>
+  <a href="#guardrails">Guardrails</a>
+  <a href="#setup">Setup</a>
+  <a href="#memory">Memory Files</a>
+  <a href="#prompts">Prompts</a>
+  <a href="#crm">CRM Connection</a>
+  <a href="#voice">Your Voice</a>
+  <a href="#usage">Using It</a>
+  <a href="#seo">SEO &amp; AEO</a>
+  <a href="#next">What's Next</a>
+  <a href="#website">Website</a>
+</nav>
+
+<div class="container">
+
+  <!-- ── Problem ── -->
+  <div class="section" id="problem">
+    <div class="section-label">Why This Matters</div>
+    <h2>The Problem with How Most Agents Use AI</h2>
+    <p class="section-intro">Open an AI tool. Type a prompt. Get an answer. Close the tab. Start over tomorrow. It doesn't know you, it doesn't know your clients, and it sounds nothing like you. That's not a business system — that's a search engine with better grammar.</p>
+
+    <table>
+      <thead>
+        <tr><th>Most people use AI like this</th><th>This system works like this</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Blank slate every conversation</td><td>Already knows your market, relationships, and how you work</td></tr>
+        <tr><td>Generic real estate language</td><td>Writes in your voice — sounds like you wrote it</td></tr>
+        <tr><td>You re-explain context every time</td><td>Jump straight to the task</td></tr>
+        <tr><td>No connection to your pipeline</td><td>Plugged into your CRM via your tools</td></tr>
+        <tr><td>Content that could be any agent</td><td>Content that is unmistakably you</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout gold">
+      <div class="callout-icon">💡</div>
+      <div>
+        <strong>The shift</strong>
+        You're not using AI as a search engine. You're setting it up as a team member who already knows your business, your voice, and your clients — and gets smarter the longer you use it.
+      </div>
+    </div>
+
+    <h3 style="font-size: 22px; font-family: 'Playfair Display', serif; color: var(--accent); margin: 44px 0 12px;">The Mindset That Changes Everything</h3>
+    <p style="color: var(--muted); font-size: 16px; font-weight: 300; line-height: 1.65; max-width: 620px; margin-bottom: 28px;">There are two ways to use AI. Most people are doing the first one. The agents who are actually winning are doing the second.</p>
+
+    <div class="voice-grid" style="margin-bottom: 28px;">
+      <div class="voice-card bad">
+        <div class="label">❌ Tool-First</div>
+        <p>You open AI and ask it a question. <em>"What should I say to a buyer who's on the fence?"</em> You get a generic answer. You close the tab. Tomorrow you start over.</p>
+      </div>
+      <div class="voice-card good">
+        <div class="label">✅ Problem-First</div>
+        <p>You open AI and assign it a task. <em>"I have a buyer going cold after three showings. Here's what I know about them. Build me a re-engagement strategy and draft the text."</em> You get something you can actually use.</p>
+      </div>
+    </div>
+
+    <p style="color: var(--muted); font-size: 14px; line-height: 1.65; margin-bottom: 20px;">The prompts look different on the page. But the mindset is the actual difference. One is asking for information. The other is delegating a job. Same tool — completely different outcome.</p>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 32px 0 16px;">What problem-first looks like for a realtor</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Tool-First vs. Problem-First</div>
+        <h3>Listing that isn't moving</h3>
+        <p><strong>Tool-first:</strong> "Write me a new listing description for 123 Oak Street."</p>
+        <p><strong>Problem-first:</strong> "My listing at 123 Oak Street has been sitting 28 days with no offers. Showings are happening but buyers are telling their agents the price feels high. My sellers are dug in at $525K. Help me think through the strategy — what data do I need to make the case for a price adjustment, what do I say in that conversation, and draft the price reduction email I'll send to the neighborhood if they agree."</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Tool-First vs. Problem-First</div>
+        <h3>Buyer going quiet</h3>
+        <p><strong>Tool-first:</strong> "Write a follow-up email to a buyer."</p>
+        <p><strong>Problem-first:</strong> "My buyer Sarah went quiet after we saw four houses last weekend. She liked the one on Ridgemont but mentioned concerns about the school district and the commute. She's pre-approved at $480K and has been looking for three months. Draft a re-engagement text that acknowledges her concerns, offers something useful, and moves her toward a decision — without making her feel pressured."</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Tool-First vs. Problem-First</div>
+        <h3>Building your pipeline</h3>
+        <p><strong>Tool-first:</strong> "Write me some social media posts about real estate."</p>
+        <p><strong>Problem-first:</strong> "I want to generate more seller leads in Cedar Park. My typical client is a move-up buyer selling a $400–500K home to buy something larger in the same area. Build me a 30-day content plan — what to post, what topics position me as the neighborhood expert, and draft the first five posts so I can schedule them this week."</p>
+      </div>
+    </div>
+
+    <div class="callout green" style="margin-top: 24px;">
+      <div class="callout-icon">🎯</div>
+      <div>
+        <strong>The rule</strong>
+        When you open AI, don't ask it a question. Assign it a job. Give it context, tell it what you need, and let it work. The rest of this guide is about making sure it already has the context it needs before you even start.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Guardrails ── -->
+  <div class="section" id="guardrails">
+    <div class="section-label">Before You Go Fast</div>
+    <h2>AI Rules of the Road</h2>
+    <p class="section-intro">The goal is to become productive and dangerous in the good way: faster, sharper, more consistent. Not sloppy. These rules keep you out of trouble while you move faster than everyone else.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Rule 01</div>
+        <h3>Review Before Anything Goes Out</h3>
+        <p>AI can draft emails, listing copy, captions, seller updates, and follow-ups. You still approve the final version. If your name is on it, your judgment has to be in it.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Rule 02</div>
+        <h3>Protect Client Data</h3>
+        <p>Don't paste Social Security numbers, bank statements, tax returns, private financial details, or sensitive contract details into a chat unless you understand the tool's privacy settings and your brokerage rules. When in doubt, summarize the situation without the sensitive details.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Rule 03</div>
+        <h3>Respect Fair Housing and Compliance</h3>
+        <p>Do not use AI to steer buyers toward or away from protected classes, rewrite listing language in a way that creates Fair Housing risk, or make legal/tax/title calls. Use it for drafting and organization. Use licensed professionals for professional advice.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Rule 04</div>
+        <h3>Verify Market Facts</h3>
+        <p>AI is excellent at structure and first drafts. It is not your MLS. Verify prices, days on market, rates, HOA details, school data, taxes, and local stats before publishing or sending.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Setup ── -->
+  <div class="section" id="setup">
+    <div class="section-label">Getting Started</div>
+    <h2>What You Need to Get Going</h2>
+    <p class="section-intro">No technical background required. Pick one chat tool, set up your business context once, and start using it on real work the same day. Claude is the easiest place to begin, but ChatGPT is excellent too. Both have a path from thinking to execution.</p>
+
+    <div class="tool-grid">
+      <div class="tool-card">
+        <h4>Claude Chat</h4>
+        <p>Best starting point for most agents. Projects, project knowledge, and long writing sessions make it very good for voice, emails, content, and business planning.</p>
+      </div>
+      <div class="tool-card">
+        <h4>ChatGPT Chat</h4>
+        <p>Great for everyday chat, brainstorming, image work, voice conversations, projects, and mobile use. If you already live in ChatGPT, use it. The system is the same.</p>
+      </div>
+      <div class="tool-card">
+        <h4>Code Tools</h4>
+        <p>Claude users graduate to Claude Code. ChatGPT users graduate to Codex. Use either when the task touches files, websites, automations, code, spreadsheets, or repeatable systems.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Account 01 — Required</div>
+        <h3>Claude Pro or ChatGPT Plus</h3>
+        <p>Pick the tool you'll actually open every day. Claude Pro is my recommended beginner path because Projects are clean and simple. ChatGPT Plus is equally workable if you prefer ChatGPT's voice mode, projects, mobile app, image tools, or Codex access.</p>
+        <p>The important thing is not the logo. The important thing is the setup: one project, one set of instructions, one voice file, one habit.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Account 02 — Optional, Powerful</div>
+        <h3>Claude Code or Codex + GitHub + Vercel</h3>
+        <p>Claude Code and Codex are the step up from "help me think" to "go change the thing." They can work in a repo, edit files, run checks, and hand back finished changes for review. GitHub stores your files and instructions. Vercel hosts websites and landing pages.</p>
+        <p>You don't need this on day one. Start with the chat habit first. When you want a custom website, prompt library, lead capture page, content system, or automation, this is the layer that makes it real.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Memory Files ── -->
+  <div class="section" id="memory">
+    <div class="section-label">The Persistent Brain</div>
+    <h2>Your Memory Files</h2>
+    <p class="section-intro">A small set of text files that your AI reads before it helps you. You maintain them. Claude Chat, Claude coWork, Claude Code, ChatGPT Chat, or Codex reads them. You never re-explain yourself from scratch.</p>
+
+    <div class="callout green">
+      <div class="callout-icon">✅</div>
+      <div>
+        <strong>What goes here vs. what goes in your CRM</strong>
+        Memory files hold the stable stuff — who you are, how you work, your voice, your key relationships. Your pipeline, active clients, and deal status live in your CRM. Your AI can reference that through integrations, exports, docs, or automations. Don't mix them.
+      </div>
+    </div>
+
+    <div class="callout gray">
+      <div class="callout-icon">🧠</div>
+      <div>
+        <strong>Where these files live depends on the tool</strong>
+        In Claude Chat or ChatGPT Chat, paste the important parts into Project Instructions / Custom Instructions and upload the files as project knowledge. In Claude Code or Codex, these same instructions usually live in a file like <code>AGENTS.md</code>, <code>CLAUDE.md</code>, or <code>README.md</code> at the top of the project. Same idea: write the operating manual once, then let the AI read it every time.
+      </div>
+    </div>
+
+    <div class="md-grid">
+      <div class="md-card">
+        <div class="filename">AI-INSTRUCTIONS.md</div>
+        <div class="rule">Paste into settings</div>
+        <p>Your global operating instructions: who you are, how you like to work, how you use voice dictation, what kind of answers help you, and what the AI should never do.</p>
+      </div>
+      <div class="md-card">
+        <div class="filename">CONTEXT.md</div>
+        <div class="rule">Replace, never append</div>
+        <p>Who you are, your market, how you work, your brokerage, your key relationships. Stable information. If it changes monthly, it belongs here. If it changes daily, it belongs in your CRM.</p>
+      </div>
+      <div class="md-card">
+        <div class="filename">VOICE.md</div>
+        <div class="rule">Your most important file</div>
+        <p>How you write, what you never say, examples of content that actually sounds like you. This is what makes AI output usable instead of generic. Full walkthrough in the Voice section below.</p>
+      </div>
+      <div class="md-card">
+        <div class="filename">RELATIONSHIPS.md</div>
+        <div class="rule">People AI should know</div>
+        <p>Your TC, your title rep, your lender, your brokerage contacts, key agent relationships. Names, roles, how you work with them. The AI references this when drafting emails and coordinating deals.</p>
+      </div>
+      <div class="md-card">
+        <div class="filename">TODO.md</div>
+        <div class="rule">Now / Next / Backlog</div>
+        <p>Three sections only. This week, coming up, someday. Not your deal pipeline — your business tasks. Content to create, systems to build, calls to make. Trim it weekly.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 32px 0 12px;">Setting Up Your AI Project</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Step 1</div>
+        <h3>Create a Project</h3>
+        <p>In Claude Chat or ChatGPT Chat, create a project named <strong>Real Estate Business</strong>. Every conversation inside this project should inherit the same instructions, files, and business context. This is what turns AI from a blank chat box into a working assistant.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 2</div>
+        <h3>Add Your Memory Files to Instructions and Knowledge</h3>
+        <p>Inside the project, find <strong>Project Instructions</strong>, <strong>Custom Instructions</strong>, or <strong>Knowledge</strong>. Paste your AI-INSTRUCTIONS.md into the instructions area. Upload or paste CONTEXT.md, VOICE.md, and RELATIONSHIPS.md as project knowledge.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 3</div>
+        <h3>Use Claude Code or Codex When There Are Files to Change</h3>
+        <p>If you are building a website, editing a landing page, creating a prompt library, wiring a form, or automating a workflow, brainstorm in Claude Chat or ChatGPT Chat first. Once the idea is clear, ask the chat tool to write a clean prompt for Claude Code or Codex. Paste that into the code tool and let it work on the actual files.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 4</div>
+        <h3>Refresh It When Things Change</h3>
+        <p>Your market position, key relationships, and preferences don't change that often. When they do — new brokerage, new TC, you moved to a new neighborhood focus — update the relevant file and paste it back in. This isn't a daily task. It's a quarterly one.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 32px 0 12px;">Your AI-INSTRUCTIONS.md Starter Template</h3>
+    <pre><code># [Your Name] — AI Instructions
+Last updated: [Date]
+
+## How I Use AI
+I am a real estate agent in [market]. Help me move faster, stay organized, and communicate clearly.
+I usually dictate instead of typing, so clean up messy voice notes without making them sound corporate.
+Ask clarifying questions only when the missing detail changes the answer. Otherwise, make a reasonable draft and label assumptions.
+
+## My Working Style
+- Keep responses practical and direct.
+- Give me copy/paste-ready drafts when possible.
+- Use plain language. No real estate clichés.
+- Preserve my voice. Do not make me sound like a brochure.
+- When something affects clients, compliance, contracts, money, or public claims, remind me to verify before sending or publishing.
+
+## My Workflow
+- Claude Chat or ChatGPT Chat is for brainstorming, strategy, drafting, and thinking out loud.
+- Claude coWork is for longer Claude work sessions and recurring/scheduled work.
+- Claude Code or Codex is for changing files, building pages, fixing websites, and creating repeatable systems.
+- When an idea is ready for Claude Code or Codex, write a clear task prompt with context, desired outcome, files involved, and verification steps.
+
+## Never Do This
+- Do not invent market stats, school data, HOA details, or legal guidance.
+- Do not publish or send anything without making it clear I should review it first.
+- Do not use Fair Housing-sensitive language or steer buyers toward/away from protected classes.</code></pre>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 32px 0 12px;">Your CONTEXT.md Starter Template</h3>
+    <pre><code># [Your Name] — Context
+Last updated: [Date]
+
+## Who I Am
+[Name], Real Estate Agent at [Brokerage] in [City], TX.
+TREC #[number]. Focus: [buyers / sellers / both] in [your markets].
+[X] years in the business. [One sentence about your approach or specialty.]
+
+## My Market
+Primary areas: [neighborhoods / suburbs you work]
+Price range: $[X]–$[X]
+Typical client: [describe who you work with most]
+
+## How I Work
+[2–3 sentences about your process, communication style, and what clients say about you.]
+
+## Key Relationships
+- Preferred lender: [name, company, contact]
+- Title: [company, rep, contact]
+- Transaction coordinator: [name, contact]
+- Brokerage support: [relevant contacts]
+
+## My Platforms
+- Email: [Gmail / Outlook]
+- CRM: [what you use]
+- Social: Instagram @[handle] | Facebook [handle]
+- Scheduling: [Calendly link or method]</code></pre>
+  </div>
+
+  <!-- ── Prompts ── -->
+  <div class="section" id="prompts">
+    <div class="section-label">Copy / Paste</div>
+    <h2>The Prompt Library</h2>
+    <p class="section-intro">These are starter prompts you can use immediately. Click one open, copy it, customize the brackets, and paste it into Claude Chat, ChatGPT Chat, Claude Code, or Codex depending on the job. The best prompts give context, desired outcome, constraints, and review instructions.</p>
+
+    <div class="callout green">
+      <div class="callout-icon">🎙️</div>
+      <div>
+        <strong>Voice-first tip</strong>
+        I barely type. I voice record, then let AI clean up the messy transcript. Tools like Wispr Flow make this much easier because you can talk naturally and drop clean text into Claude Chat, ChatGPT Chat, email, docs, or your CRM. Don't wait until you can type the perfect prompt. Say the rough version, then ask AI to structure it.
+      </div>
+    </div>
+
+    <div class="prompt-library">
+      <details class="prompt-item" open>
+        <summary>Set up my project instructions</summary>
+        <div class="prompt-body">
+          <p class="prompt-hint">Use this when you are creating your Claude Chat or ChatGPT Chat project for the first time.</p>
+          <div class="prompt-block">
+            <div class="prompt-label">Prompt</div>
+            I am setting up a reusable AI project for my real estate business. Ask me questions one at a time, then create an AI-INSTRUCTIONS.md file I can paste into Project Instructions or Custom Instructions. Include how I work, my market, my communication preferences, my voice, what to verify, what not to do, and how I want you to handle messy voice-dictated notes.
+          </div>
+        </div>
+      </details>
+
+      <details class="prompt-item">
+        <summary>Turn a messy voice note into a useful prompt</summary>
+        <div class="prompt-body">
+          <p class="prompt-hint">Use this after dictating a rough thought into Wispr Flow, your phone, or any voice recorder.</p>
+          <div class="prompt-block">
+            <div class="prompt-label">Prompt</div>
+            Clean this up into a clear prompt I can give to an AI assistant. Preserve my intent. Remove rambling. Add any missing structure: context, goal, constraints, output format, and verification. If something is unclear, list assumptions instead of asking me a bunch of questions.
+            <br><br>[paste messy voice note]
+          </div>
+        </div>
+      </details>
+
+      <details class="prompt-item">
+        <summary>Brainstorm in chat, then hand off to Claude Code or Codex</summary>
+        <div class="prompt-body">
+          <p class="prompt-hint">Use this when you have an idea for a website page, lead capture flow, automation, spreadsheet, or anything involving files.</p>
+          <div class="prompt-block">
+            <div class="prompt-label">Prompt</div>
+            Help me turn this idea into a clear task for Claude Code or Codex. First, summarize what I want. Then write a code-tool-ready prompt with: background, goal, files or systems involved, exact changes to make, constraints, what not to change, and how the tool should verify the work.
+            <br><br>Idea: [describe what you want built or changed]
+          </div>
+        </div>
+      </details>
+
+      <details class="prompt-item">
+        <summary>Draft a client email in my voice</summary>
+        <div class="prompt-body">
+          <p class="prompt-hint">Use this after your VOICE.md is in the project. Give enough situation detail for the draft to be specific.</p>
+          <div class="prompt-block">
+            <div class="prompt-label">Prompt</div>
+            Draft this client email in my voice. Keep it concise, human, and clear. Avoid real estate clichés. Give me one polished version and one slightly warmer version. Do not invent facts.
+            <br><br>Client: [name]<br>
+            Situation: [what happened]<br>
+            Goal: [what I want them to understand or do]<br>
+            Tone: [calm / excited / direct / reassuring]
+          </div>
+        </div>
+      </details>
+
+      <details class="prompt-item">
+        <summary>Create a weekly content plan</summary>
+        <div class="prompt-body">
+          <p class="prompt-hint">Use this for social, email, GBP posts, or blog ideas tied to your actual market.</p>
+          <div class="prompt-block">
+            <div class="prompt-label">Prompt</div>
+            Build me a one-week content plan for my real estate business. My market is [market]. My ideal client is [client type]. I want content that is useful, locally specific, and sounds like me. Include: 3 social posts, 1 email idea, 1 Google Business Profile post, and 1 longer website/blog idea. For each item, give the hook, key points, and draft copy.
+          </div>
+        </div>
+      </details>
+
+      <details class="prompt-item">
+        <summary>Check for compliance and risk</summary>
+        <div class="prompt-body">
+          <p class="prompt-hint">Use this before publishing listing copy, market claims, neighborhood content, or anything sensitive.</p>
+          <div class="prompt-block">
+            <div class="prompt-label">Prompt</div>
+            Review this draft for real estate risk. Look for Fair Housing concerns, unsupported claims, invented facts, legal/tax/title advice, privacy issues, and anything I should verify before sending or publishing. Then suggest a safer rewrite that keeps the message useful.
+            <br><br>[paste draft]
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 32px 0 12px;">Which Tool to Use</h3>
+    <table>
+      <thead><tr><th>Use this</th><th>When the job is...</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Chat or ChatGPT Chat</td><td>Thinking, drafting, brainstorming, summarizing, role-playing, planning</td><td>"Help me think through how to explain inspection repairs to this buyer."</td></tr>
+        <tr><td>Claude coWork</td><td>Longer Claude work sessions, recurring work, scheduled monitoring, or multi-step research</td><td>"Every Monday, draft a market update from the latest numbers."</td></tr>
+        <tr><td>Claude Code or Codex</td><td>Changing files, building pages, fixing websites, creating automations, checking work</td><td>"Add this lead form to my site, wire the submission, and verify it works."</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── CRM ── -->
+  <div class="section" id="crm">
+    <div class="section-label">Your Pipeline Layer</div>
+    <h2>Connecting AI to Your CRM</h2>
+    <p class="section-intro">Your CRM is the source of truth for your pipeline. Active clients, deal status, follow-up dates — that data lives there, not in a text file. The goal is getting AI to reference the right pipeline context without you manually maintaining two systems.</p>
+
+    <div class="callout red">
+      <div class="callout-icon">⚠️</div>
+      <div>
+        <strong>Don't put your pipeline in your memory files</strong>
+        Real estate deals move fast. A buyer goes under contract, falls out, goes under contract again — all in two weeks. If you're manually updating a text file to track this, you're doing extra work and the AI still won't have live data. Your CRM already has this. Connect it.
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Option 01 — Follow Up Boss (Most Common)</div>
+        <h3>Connect via Zapier</h3>
+        <p>Follow Up Boss has a native Zapier integration. The workflow: a trigger fires in FUB (new lead, status change, stage update) → Zapier sends that data into an AI step, a doc, a spreadsheet, your inbox, or another tool you can review.</p>
+        <p>Practical starting point: <strong>New lead in FUB → Zapier → AI draft step → Gmail/Outlook draft or internal notification.</strong> You review, hit send. The lead gets a response in minutes. You didn't start from a blank page.</p>
+        <p>From there you can build: <strong>Status changes → update a shared pipeline summary → Claude Chat, Claude coWork, or ChatGPT Chat references it in conversations.</strong> The pipeline data stays live without you manually copying it into your memory files.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Option 02 — Other CRMs</div>
+        <h3>Most have a Zapier connection</h3>
+        <p>LionDesk, Sierra, kvCORE, and most major real estate CRMs have Zapier integrations. The logic is the same — trigger on something that matters, send data somewhere AI can use it or somewhere you can review it. The specific setup varies by platform but the concept is identical.</p>
+        <p>If your CRM doesn't have Zapier: it almost certainly has an export function. A weekly CSV export of your active pipeline, pasted into your AI project, is not elegant but it works.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Option 03 — Day One Workaround</div>
+        <h3>Manual bridge until automation is set up</h3>
+        <p>Before you connect anything, here's what works right now: at the start of a conversation, paste a quick pipeline summary. Three lines. "Active buyers: [names, status]. Active listings: [addresses, DOM]. Closings this month: [names, dates]."</p>
+        <p>The AI has context for that session. It's not automated but it's faster than re-explaining from scratch and it gets you used to the workflow before you build the automation underneath it.</p>
+        <div class="callout gray" style="margin-top: 14px;">
+          <div class="callout-icon">💬</div>
+          <div>
+            <strong>Suggested session opener</strong><br>
+            "Quick context on my pipeline today: [2–3 sentences]. Now help me with [task]."<br>
+            The AI has what it needs. You move fast.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 32px 0 12px;">What Automation Actually Looks Like</h3>
+    <p style="color: var(--muted); font-size: 14px; margin-bottom: 12px;">Once Zapier is connected to your CRM, here's what you can automate without writing a single line of code:</p>
+    <table>
+      <thead><tr><th>CRM Trigger</th><th>What Happens Automatically</th></tr></thead>
+      <tbody>
+        <tr><td>New lead added</td><td>AI drafts a personalized intro email → lands somewhere you can review</td></tr>
+        <tr><td>Lead moves to "Active Buyer"</td><td>AI drafts a what-to-expect email and buyer checklist</td></tr>
+        <tr><td>Offer accepted</td><td>AI drafts a next-steps email to buyer + agent intro to TC</td></tr>
+        <tr><td>Closing in 7 days</td><td>AI drafts a final prep email with what to bring to closing</td></tr>
+        <tr><td>Closed</td><td>AI drafts a thank-you + Google review request</td></tr>
+      </tbody>
+    </table>
+    <p style="color: var(--muted); font-size: 14px; margin-top: 12px;">Every draft lands in your email for review before it goes anywhere. You're not removing yourself from the relationship — you're removing the blank-page problem.</p>
+  </div>
+
+  <!-- ── Voice ── -->
+  <div class="section" id="voice">
+    <div class="section-label">The Part Most People Skip</div>
+    <h2>Teaching AI Your Voice</h2>
+    <p class="section-intro">Generic AI content is the fastest way to become invisible. Your brand is built on trust, and trust is built on consistency. If your emails, your captions, and your listing descriptions all sound like you — people recognize you. They remember you. They refer you.</p>
+
+    <div class="voice-intro">
+      <h3>The old way vs. the right way</h3>
+      <p><strong>Old way:</strong> You try to describe your voice. "I'm friendly but direct. Professional but approachable." That tells the AI almost nothing. Every agent says that.</p>
+      <p><strong>Right way:</strong> You feed it evidence. Your sent emails. Your Instagram captions. Your website copy. Your text message threads. It reads them, identifies your actual patterns, and builds a voice profile from what you've already written. You don't describe your voice — the AI finds it.</p>
+    </div>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 24px 0 12px;">The Before / After</h3>
+    <div class="voice-grid">
+      <div class="voice-card bad">
+        <div class="label">❌ Generic output</div>
+        <p>"This beautifully updated home in Cedar Park offers 4 bedrooms, 3 bathrooms, and a gourmet kitchen perfect for entertaining the discerning buyer."</p>
+      </div>
+      <div class="voice-card good">
+        <div class="label">✅ Your voice</div>
+        <p>"Four beds, three baths, kitchen that'll ruin you for new construction. Cedar Park doesn't get better than this block — I've been in every house on it."</p>
+      </div>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-card bad">
+        <div class="label">❌ Generic follow-up</div>
+        <p>"Hi Sarah, I wanted to follow up and let you know I am available to assist you with any questions you may have regarding your home search."</p>
+      </div>
+      <div class="voice-card good">
+        <div class="label">✅ Your voice</div>
+        <p>"Hey Sarah — the one on Ridgemont just dropped. Worth a second look? I'll make time whenever. Just say the word."</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 32px 0 12px;">How to Extract Your Voice — Step by Step</h3>
+    <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Don't describe your voice. Show the AI what you've already written and let it find the patterns. Here's the process:</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Source 01</div>
+        <h3>Your Sent Emails</h3>
+        <p>This is the richest source. Go to your sent folder and find 8–10 emails you've written to clients — follow-ups, offer cover letters, listing feedback, check-ins. Anything you wrote without thinking too hard about it. Copy the text and paste it into your AI tool with this prompt:</p>
+        <div class="prompt-block">
+          <div class="prompt-label">Paste this into Claude Chat or ChatGPT Chat</div>
+          Here are 8–10 emails I've sent to clients over the past few months. Read through them and tell me: what patterns do you notice in how I write? What's my sentence length, my tone, my greeting style? What words or phrases do I use repeatedly? What do I never say? Give me a voice profile I can use to brief you on future writing tasks.
+          <br><br>[paste emails here]
+        </div>
+        <p>It will hand you back a profile. It'll be more accurate than anything you'd write yourself because it's based on what you actually do, not what you think you do.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Source 02</div>
+        <h3>Your Social Media</h3>
+        <p>Go to your Instagram or Facebook and copy 10–15 captions you've written — posts, stories with text, comment replies. These are often closer to your natural voice than emails because you weren't trying to be professional. Paste them in:</p>
+        <div class="prompt-block">
+          <div class="prompt-label">Paste this into Claude Chat or ChatGPT Chat</div>
+          Here are captions and comments I've written on social media. Add to the voice profile you built from my emails. How does my social voice differ from my email voice? When do I use humor? When am I direct vs. conversational? What topics get me going?
+          <br><br>[paste captions and comments here]
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Source 03</div>
+        <h3>Your Website Copy</h3>
+        <p>Copy the text from your About page, your bio, any pages you wrote yourself (not your brokerage's template). Even if you hired someone to write it, if you approved it, it reflects how you want to be seen. Paste it in:</p>
+        <div class="prompt-block">
+          <div class="prompt-label">Paste this into Claude Chat or ChatGPT Chat</div>
+          Here's the copy from my website. Factor this into the voice profile — this is how I've chosen to present myself professionally. Note any differences between how I write for clients vs. how I present myself publicly.
+          <br><br>[paste website copy here]
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Source 04 — Optional but Powerful</div>
+        <h3>Connect Email If Your Tool Supports It</h3>
+        <p>Some AI tools can connect to Gmail or other apps so they can search your email with permission. If your account supports it, this can be faster than copy-pasting examples. If it doesn't, the manual copy/paste method above still works.</p>
+        <p>In settings, look for <strong>Integrations</strong>, <strong>Connectors</strong>, or <strong>Connected Apps</strong>. Then ask: <em>"Review examples from my sent emails and build a voice and communication style profile for me."</em></p>
+        <p>If you're on brokerage-managed email, admin settings may block this. That's fine. Copy 8–10 examples manually and keep moving.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Final Step</div>
+        <h3>Build Your VOICE.md File</h3>
+        <p>Once the AI has analyzed your sources, ask it to produce a VOICE.md file you can save. This becomes the permanent voice brief in your project instructions:</p>
+        <div class="prompt-block">
+          <div class="prompt-label">Paste this into Claude Chat or ChatGPT Chat</div>
+          Based on everything you've read, write me a VOICE.md file I can give you at the start of future sessions. Include: my tone, my sentence style, words I use, words I avoid, how I open emails, how I close them, and 3 examples of my writing that you'd use as reference. Format it clearly so any AI can use it as a brief.
+        </div>
+        <p>Save what it gives you. Paste it into your project instructions. Done. Every piece of content your AI writes for you from now on starts from that foundation.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 32px 0 12px;">How to Refine It Over Time</h3>
+    <p style="color: var(--muted); font-size: 14px; margin-bottom: 12px;">When AI writes something that's close but not quite right, don't just delete it. Give it specific feedback:</p>
+    <table>
+      <thead><tr><th>Instead of...</th><th>Say this</th></tr></thead>
+      <tbody>
+        <tr><td>"Rewrite this"</td><td>"This is too formal. I would never say 'facilitate.' Rewrite it the way I'd actually text a client."</td></tr>
+        <tr><td>"Make it shorter"</td><td>"I never write more than 4 lines to a client. Cut it in half and don't lose the main point."</td></tr>
+        <tr><td>"Make it better"</td><td>"The second paragraph sounds like me. The first paragraph doesn't. Rewrite the first to match the second."</td></tr>
+        <tr><td>Starting over</td><td>"Keep the structure, kill the real estate jargon. I want this to sound like a friend who knows the market."</td></tr>
+      </tbody>
+    </table>
+    <div class="callout gold">
+      <div class="callout-icon">🎯</div>
+      <div>
+        <strong>The benchmark</strong>
+        When someone reads a piece of content AI drafted for you and thinks you wrote it — that's when the voice guide is working. Aim for that. It's achievable within a few sessions of good feedback.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Usage ── -->
+  <div class="section" id="usage">
+    <div class="section-label">Day-to-Day</div>
+    <h2>What to Actually Use This For</h2>
+    <p class="section-intro">Start with what you write every single week. Build the habit before you try to automate everything.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Week 1</div>
+        <h3>Emails and Client Communication</h3>
+        <p>Every follow-up, every offer cover letter, every seller check-in. Stop writing these from scratch. Give the AI the situation and let it draft. You edit. Done in 90 seconds instead of 10 minutes — and it sounds like you.</p>
+        <table style="margin-top: 12px;">
+          <thead><tr><th>What to say</th><th>What you get</th></tr></thead>
+          <tbody>
+            <tr><td>"Draft a follow-up to a buyer who liked the house on Ridgemont but is worried about the school district"</td><td>Ready-to-edit email in your voice</td></tr>
+            <tr><td>"Write an offer cover letter — first-time buyers, offering asking price, flexible close date, love the neighborhood"</td><td>Human cover letter that makes sellers choose you</td></tr>
+            <tr><td>"Draft a seller update after two weeks on market with no offers — be honest but not panicky"</td><td>Honest update that keeps the relationship intact</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Week 2</div>
+        <h3>Listing Descriptions and Social Content</h3>
+        <p>Give the AI the facts — beds, baths, neighborhood, what makes this house worth buying, who the target buyer is. Let it write. You'll edit, but you're starting from 80% instead of zero.</p>
+        <div class="callout gray" style="margin-top: 12px;">
+          <div class="callout-icon">📝</div>
+          <div>
+            <strong>Listing description prompt that works:</strong><br>
+            "[Address]. [X] bed / [X] bath, [sqft], built [year]. Updates: [kitchen, floors, etc.]. Best features: [what stands out]. Neighborhood: [describe the vibe]. Target buyer: [who you're trying to attract]. Write a listing description that sounds like me — no clichés, no 'nestled,' no 'stunning.'"
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Week 3+</div>
+        <h3>Build Your Trigger Phrase Library</h3>
+        <p>Once you know what you use AI for most, build a personal command library. Same phrase every time = same type of output every time. You stop thinking about how to ask — you just say the words.</p>
+        <table style="margin-top: 12px;">
+          <thead><tr><th>Say...</th><th>AI does...</th></tr></thead>
+          <tbody>
+            <tr><td><code>"offer email [address]"</code></td><td>Draft offer submission email to listing agent</td></tr>
+            <tr><td><code>"listing post [address]"</code></td><td>Instagram caption + Facebook post</td></tr>
+            <tr><td><code>"showing feedback [address]"</code></td><td>Draft feedback summary email for seller</td></tr>
+            <tr><td><code>"follow up [name]"</code></td><td>Draft client check-in based on their situation</td></tr>
+            <tr><td><code>"market update [month]"</code></td><td>Draft monthly market commentary for social or email</td></tr>
+            <tr><td><code>"new buyer [name]"</code></td><td>Capture details, draft intro email, suggest next steps</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEO / AEO ── -->
+  <div class="section" id="seo">
+    <div class="section-label">Getting Found</div>
+    <h2>SEO, AEO, and the Search Shift</h2>
+    <p class="section-intro">Getting found online used to mean showing up on Google. That's still true. But there's a new game running alongside it — and most agents have no idea it exists yet.</p>
+
+    <div class="shift-box">
+      <h3>The search behavior shift happening right now</h3>
+      <p>A buyer in 2024 Googled "best real estate agent in Cedar Park TX." They got a list of websites and clicked around.</p>
+      <p>A buyer in 2026 opens ChatGPT or Claude or Perplexity and asks: <strong>"Who are the best real estate agents in Cedar Park Texas and why?"</strong> They get a direct answer — a name, a reason, maybe a website. One click, maybe zero.</p>
+      <p>The agents who show up in those AI answers are the ones who've structured their online presence to be readable by AI systems. This is Answer Engine Optimization — AEO — and it's running alongside traditional SEO right now. Most of your competition hasn't thought about it.</p>
+    </div>
+
+    <div class="level-grid">
+      <div class="level-card">
+        <div class="level-badge">
+          <span class="num">01</span>
+          <span class="word">Basic SEO</span>
+        </div>
+        <div class="level-content">
+          <h4>Use AI to Write Content That Ranks</h4>
+          <p>Google still drives a massive amount of buyer traffic. The agents who show up are the ones with content — neighborhood pages, market updates, blog posts, FAQ pages. Most agents have none of this. AI can produce the first draft fast.</p>
+          <p><strong>What to build with AI:</strong> A dedicated page for every neighborhood you work in. Each page should answer the questions buyers actually ask — schools, commute, what prices look like, what the neighborhood feels like. AI drafts it. You fact-check and personalize. A human publishes it.</p>
+          <p><strong>Content that ranks in real estate:</strong> "[Neighborhood] real estate guide," "[City] first-time buyer tips," "How much do I need to put down in Texas," "Is [neighborhood] a good place to live." These are real searches with real volume. None of them are being answered by most agents in your market.</p>
+          <div class="prompt-block" style="margin-top: 12px;">
+            <div class="prompt-label">Prompt to use</div>
+            Write a neighborhood guide for [area] aimed at buyers relocating to Austin. Cover: what the neighborhood is like, typical price range, schools, commute to downtown, what buyers are surprised by when they get here. Write it conversationally — not like a brochure. Around 600 words.
+          </div>
+        </div>
+      </div>
+
+      <div class="level-card">
+        <div class="level-badge">
+          <span class="num">02</span>
+          <span class="word">AEO</span>
+        </div>
+        <div class="level-content">
+          <h4>Structure Content So AI Tools Surface You</h4>
+          <p>AEO — Answer Engine Optimization — is about formatting your content so AI systems can extract clear, specific answers from it. When ChatGPT or Perplexity answers a question, they pull from structured, authoritative content. Generic blog posts don't cut it. Specific, well-organized answers do.</p>
+          <p><strong>What this looks like in practice:</strong> Instead of writing "Cedar Park is a great place to live," you write "Cedar Park is a suburb of Austin located 20 miles northwest of downtown, with a median home price of $[X] as of [month/year], highly rated schools in the Leander ISD, and a commute of 30–45 minutes to the Domain." That second version is what AI pulls from. The first version is ignored.</p>
+          <p><strong>The AEO content formula:</strong></p>
+          <p>1. Lead with a direct answer to the question (one sentence). 2. Follow with specific data — prices, distances, school ratings, names. 3. Use clear headers that match how people phrase questions. 4. Include your name and credentials near the answer so the AI attributes it to you.</p>
+          <div class="prompt-block" style="margin-top: 12px;">
+            <div class="prompt-label">Prompt to use</div>
+            Write an FAQ page for my website about buying a home in [your market]. Format each question with a direct one-sentence answer followed by a short paragraph of specific detail. Questions should match what buyers actually search for. Include specific data wherever possible. My name is [name] and I'm a licensed agent at [brokerage] in [city].
+          </div>
+          <p style="margin-top: 12px;"><strong>Where to publish AEO content:</strong> Your website (most important), Google Business Profile posts, LinkedIn articles. The more places your clear, structured answers live, the more surface area you have for AI systems to find and cite you.</p>
+        </div>
+      </div>
+
+      <div class="level-card">
+        <div class="level-badge">
+          <span class="num">03</span>
+          <span class="word">The Shift</span>
+        </div>
+        <div class="level-content">
+          <h4>Positioning for AI-First Buyers</h4>
+          <p>Here's the full picture of where this is going. Buyers are increasingly starting their search in AI tools before they ever hit Google or Zillow. They ask questions like:</p>
+          <p><em>"What's the best neighborhood in Austin for families with a $700K budget?"</em><br>
+          <em>"Who are the top buyer's agents in Round Rock Texas?"</em><br>
+          <em>"Is now a good time to buy in the Austin suburbs?"</em></p>
+          <p>The AI answers those questions by pulling from whatever it can find. Right now, that's mostly big national sites — Zillow, Redfin, Realtor.com — because those are the most indexed, most structured sources. Individual agents are almost entirely absent from AI answers.</p>
+          <p><strong>That gap is the opportunity.</strong> An agent who builds structured, specific, locally authoritative content right now — before this becomes common knowledge — has a real head start as AI search matures. Your competition is not doing this. Most of them haven't heard the term AEO.</p>
+          <p><strong>The three-move play:</strong></p>
+          <p>1. <strong>Build neighborhood content</strong> — specific, data-rich pages for every area you work. AI writes the drafts. You fact-check and publish.</p>
+          <p>2. <strong>Get your Google Business Profile right</strong> — complete, active, with recent posts and real reviews. AI systems pull from GBP heavily for local searches.</p>
+          <p>3. <strong>Publish consistently</strong> — monthly market updates with actual numbers, actual context, your name on them. Over time, AI systems learn to associate your name with your market. That's the moat.</p>
+          <div class="callout gold" style="margin-top: 16px;">
+            <div class="callout-icon">🏆</div>
+            <div>
+              <strong>The bottom line</strong>
+              The agents who figure this out in 2025 and 2026 will have a lead that's very hard to close later. Building content now — with AI doing the heavy lifting and you checking the facts — is one of the highest-leverage things you can do for your business outside of the deals you're already working.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Next ── -->
+  <div class="section" id="next">
+    <div class="section-label">Going Deeper</div>
+    <h2>Choose Your Level</h2>
+    <p class="section-intro">This guide is free on purpose. You can build the basic system yourself. If you want hands-on help, the work should match the seriousness of the business.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Free</div>
+        <h3>Use the Guide and Build the Habit</h3>
+        <p>Set up your project, create your AI-INSTRUCTIONS.md, build your VOICE.md, and start using the prompt library. If you do nothing else, this alone will make you faster and more consistent.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Paid Setup</div>
+        <h3>One-Time AI Business Setup</h3>
+        <p>For agents who are actively producing and want help getting the foundation right: project setup, voice profile, instruction files, prompt library, and a practical workflow for your actual business.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Done With You</div>
+        <h3>Full CRM Automation via Zapier</h3>
+        <p>Once you're comfortable using AI as a daily writing tool, the next move is connecting your CRM through Zapier so lead follow-ups, status updates, and client emails draft themselves. You review before anything sends. The blank-page problem disappears entirely.</p>
+        <p>This is a one-time setup — a few hours to build the workflows, then it runs. I've built this for my own business and it's the single biggest time saver in the system.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Done For You</div>
+        <h3>A Personal Website That Works for You</h3>
+        <p>A custom website — not your brokerage's template, not a generic IDX site — built around your neighborhoods, your voice, and your AEO content strategy. This is where your neighborhood guides and FAQ pages live. AI drafts the content, you verify it, and the site compounds over time as search systems index it.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Optional — Add When Ready</div>
+        <h3>Weekly Goals File</h3>
+        <p>I keep a simple weekly goals file that I update Monday mornings — 10 minutes. This week, this month, this quarter, and one sentence about what I'm building toward. When it's in my project instructions, AI understands my priorities and frames everything through that lens.</p>
+        <p>Don't add this on day one. Get the core system running first. But when you do add it, it changes how AI helps you. It stops being a tool you pick up for tasks and starts feeling like something that actually knows where you're going.</p>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-icon">⚡</div>
+      <div>
+        <strong>Who paid help is for</strong>
+        I am happy to share the system freely. Hands-on help is best for agents who are actively producing, have a clear market focus, and will actually implement. If you're doing meaningful volume and want this built around your business, that's a good fit. If you're just curious, use the free guide first.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Website ── -->
+  <div class="section" id="website">
+    <div class="section-label">Done-For-You</div>
+    <h2>Want a Website Built the Right Way?</h2>
+    <p class="section-intro">Everything in the SEO and AEO section requires somewhere to publish it. Your brokerage template usually isn't enough — it's generic, often slow, and built for your broker's brand, not yours. Here's what a custom site built for AI search actually looks like.</p>
+
+    <div class="shift-box">
+      <h3>What I built for Crystal Kilpatrick and Rancho Moonrise</h3>
+      <p>Both sites went from slow, generic, and invisible to fast, indexed, and conversion-ready. Crystal's site has individual neighborhood pages for every market she works — each one structured for AEO so when a buyer asks an AI "who's the best agent in Barton Creek," her name and content are what comes back. Rancho Moonrise went from a 57-second load time to 3.3 seconds. Both built in custom HTML — no templates, no platform fees, no monthly subscriptions.</p>
+      <p>The content pipeline is automated. Social posts draft themselves. SEO blog content ships weekly. Google Business Profile stays active. Lead forms route to email and CRM automatically. The site runs without them touching it.</p>
+    </div>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 28px 0 16px;">What's Included</h3>
+
+    <div class="md-grid">
+      <div class="md-card">
+        <div class="filename">Custom HTML Site</div>
+        <div class="rule">Yours, forever</div>
+        <p>No Squarespace, no WordPress, no monthly platform fees. Built clean, loads fast, hosted on Vercel. You own the code. 87+ Google speed score on day one.</p>
+      </div>
+      <div class="md-card">
+        <div class="filename">Neighborhood Pages</div>
+        <div class="rule">AEO-structured</div>
+        <p>One dedicated page per market you work. Each one is structured so AI search engines can pull your name when buyers ask about that area. This is the core of the AEO strategy.</p>
+      </div>
+      <div class="md-card">
+        <div class="filename">Voice Guide + AI Content</div>
+        <div class="rule">Sounds like you</div>
+        <p>AI reads your emails, social, and existing site copy to extract your voice. Every piece of content published going forward — blog posts, social captions, GBP updates — matches how you actually talk.</p>
+      </div>
+      <div class="md-card">
+        <div class="filename">Automated Content Pipeline</div>
+        <div class="rule">Runs without you</div>
+        <p>Weekly SEO blog post. Daily social drafts. GBP posts. Market updates. All drafted automatically, queued for your review, published on schedule. Content machine that doesn't require your time.</p>
+      </div>
+      <div class="md-card">
+        <div class="filename">Lead Capture + CRM Hook</div>
+        <div class="rule">No leads fall through</div>
+        <p>Contact forms that route to your email and CRM. Zapier automation so new leads get a follow-up email drafted before you even see the notification. Speed to lead without effort.</p>
+      </div>
+      <div class="md-card">
+        <div class="filename">Audit + Improvement Plan</div>
+        <div class="rule">Before and after</div>
+        <p>Full audit of your current digital presence — website, GBP, social, reviews, search visibility. A living dashboard that tracks grades and progress. You see exactly where you started and what moved.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 17px; color: var(--accent); margin: 32px 0 12px;">Tell Me About Your Business</h3>
+    <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Fill this out and I'll put together a scope and a number within a couple days. No obligation. If it's not a fit, I'll tell you that too. I work best with agents who are already producing, know their market, and want a system they will actually use.</p>
+
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 32px;">
+      <form
+        action="https://formspree.io/f/adam@thestyerteam.com"
+        method="POST"
+        style="display: flex; flex-direction: column; gap: 20px;"
+        onsubmit="handleFormSubmit(event)"
+      >
+        <input type="hidden" name="_subject" value="Website Intake — Real Estate Agent Guide">
+        <input type="hidden" name="_replyto" id="replyto-hidden">
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Your Name *</label>
+            <input type="text" name="name" required
+              style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-family: inherit; font-size: 14px; color: var(--text); outline: none;"
+              placeholder="First Last">
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Email *</label>
+            <input type="email" name="email" id="email-field" required
+              style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-family: inherit; font-size: 14px; color: var(--text); outline: none;"
+              placeholder="you@email.com"
+              oninput="document.getElementById('replyto-hidden').value = this.value">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Brokerage</label>
+            <input type="text" name="brokerage"
+              style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-family: inherit; font-size: 14px; color: var(--text); outline: none;"
+              placeholder="KW, Compass, independent...">
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Your Website (if you have one)</label>
+            <input type="url" name="current_website"
+              style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-family: inherit; font-size: 14px; color: var(--text); outline: none;"
+              placeholder="https://...">
+          </div>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Markets You Work *</label>
+          <input type="text" name="markets" required
+            style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-family: inherit; font-size: 14px; color: var(--text); outline: none;"
+            placeholder="Cedar Park, Round Rock, Georgetown...">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Who is Your Typical Client?</label>
+          <input type="text" name="ideal_client"
+            style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-family: inherit; font-size: 14px; color: var(--text); outline: none;"
+            placeholder="First-time buyers, move-up sellers, investors, relocation...">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Approximate Annual Transactions</label>
+          <input type="text" name="annual_transactions"
+            style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-family: inherit; font-size: 14px; color: var(--text); outline: none;"
+            placeholder="5, 15, 30+, team volume, etc.">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">What Makes You Different? <span style="font-weight: 400; text-transform: none; letter-spacing: 0;">(plain language, not marketing-speak)</span></label>
+          <textarea name="differentiator" rows="3"
+            style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-family: inherit; font-size: 14px; color: var(--text); outline: none; resize: vertical;"
+            placeholder="What do clients say about working with you that they don't say about other agents?"></textarea>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Biggest Problem with Your Current Online Presence</label>
+          <textarea name="current_problem" rows="2"
+            style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-family: inherit; font-size: 14px; color: var(--text); outline: none; resize: vertical;"
+            placeholder="No website, bad website, not showing up on Google, no leads from online..."></textarea>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px;">What Are You Most Interested In?</label>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400;">
+              <input type="checkbox" name="interest" value="custom_website" style="width: 16px; height: 16px; accent-color: var(--accent2);">
+              Custom website built for SEO and AEO
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400;">
+              <input type="checkbox" name="interest" value="content_pipeline" style="width: 16px; height: 16px; accent-color: var(--accent2);">
+              Automated content pipeline (blog, social, GBP)
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400;">
+              <input type="checkbox" name="interest" value="crm_automation" style="width: 16px; height: 16px; accent-color: var(--accent2);">
+              CRM + lead follow-up automation
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400;">
+              <input type="checkbox" name="interest" value="audit" style="width: 16px; height: 16px; accent-color: var(--accent2);">
+              Full audit of my current digital presence
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400;">
+              <input type="checkbox" name="interest" value="just_curious" style="width: 16px; height: 16px; accent-color: var(--accent2);">
+              Just curious what this would cost
+            </label>
+          </div>
+        </div>
+
+        <button type="submit"
+          style="background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 14px 28px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; align-self: flex-start; transition: background 0.2s;"
+          onmouseover="this.style.background='var(--accent2)'" onmouseout="this.style.background='var(--accent)'">
+          Send It →
+        </button>
+
+        <p id="form-success" style="display: none; color: var(--accent2); font-size: 14px; font-weight: 500;">
+          ✓ Got it. I'll follow up within a couple days.
+        </p>
+      </form>
+    </div>
+
+    <div class="callout gray" style="margin-top: 20px;">
+      <div class="callout-icon">📋</div>
+      <div>
+        <strong>Not ready to fill out a form?</strong>
+        That's fine. Save this guide, use the AI setup, build your voice profile. When you're ready to go further — or you just want to see what a scope looks like — reach out directly at <a href="mailto:adam@thestyerteam.com" style="color: var(--accent2);">adam@thestyerteam.com</a>.
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ── Adam CTA ── -->
+  <div class="adam-cta">
+    <div>
+      <h3>I built this for my business. Happy to help you build it for yours.</h3>
+      <p>I'm a mortgage broker in Austin — 1,000+ loans closed since 2017. A couple years ago I started building AI systems to run my business without adding headcount. This guide is a piece of what I put together for myself.</p>
+      <p>Use the guide for free. Build the habit. Get dangerous with the basics. If you're a producing agent and want help turning this into a real operating system — voice guide, CRM connection, content strategy, website, automation — reach out.</p>
+      <p>If you have buyers who need financing, I'd love the conversation too. Strong pre-approvals, fast closings, and I'll keep you in the loop the whole way.</p>
+    </div>
+    <div class="adam-contact">
+      <div class="name">Adam Styer</div>
+      <div class="title">Senior Loan Officer<br>Adam Styer | Mortgage Solutions LP<br>NMLS #513013 · Austin, TX</div>
+      <a href="mailto:adam@thestyerteam.com">adam@thestyerteam.com</a>
+      <a href="https://calendly.com/adamstyer/15minutes" target="_blank">15-min call → calendly</a>
+      <a href="https://styermortgage.com" target="_blank">styermortgage.com</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
+    fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    }).then(r => {
+      if (r.ok) {
+        form.style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      }
+    }).catch(() => {
+      window.location.href = 'mailto:adam@thestyerteam.com?subject=Website Intake';
+    });
+  }
+
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
